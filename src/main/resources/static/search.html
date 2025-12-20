@@ -1,0 +1,68 @@
+<!DOCTYPE html> <html lang="ja"> <head> <meta charset="UTF-8"> <title>保険料シミュレーション</title> <style> body { font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif; background-color: #eaf4fc; /* 연한 파란색 배경 */ display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; } .container { background-color: white; padding: 50px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); width: 100%; max-width: 600px; text-align: center; } h1 { color: #333; margin-bottom: 30px; font-size: 24px; } .form-group { margin-bottom: 20px; text-align: left; } label { display: block; font-weight: bold; margin-bottom: 8px; color: #555; }
+
+select, input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* 선택 안 된 상태일 때 글자색을 연하게 */
+select:invalid { color: gray; }
+
+button {
+    width: 100%;
+    padding: 15px;
+    background-color: #b01c15; /* 진한 빨간색 */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+button:hover { background-color: #8a1610; }
+</style>
+
+</head> <body>
+
+<div class="container"> <h1>🔢 保険料をシミュレーション</h1>
+
+    <form action="result.html" method="GET">
+
+        <div class="form-group">
+            <label>保険種別</label>
+            <input type="text" value="自動車保険" disabled style="background-color: #f5f5f5;">
+        </div>
+
+        <div class="form-group">
+            <label for="carType">車種</label>
+            <select name="carType" id="carType" required>
+                <option value="" disabled selected>車種を選択してください</option>
+                <option value="軽自動車">軽自動車</option>
+                <option value="小型車">小型車</option>
+                <option value="普通車">普通車</option>
+                <option value="SUV">SUV</option> </select>
+        </div>
+
+        <div class="form-group">
+            <label for="ageGroup">年齢</label>
+            <select name="ageGroup" id="ageGroup" required>
+                <option value="" disabled selected>年齢を選択してください</option>
+                <option value="20">20歳</option>
+                <option value="30">30歳</option>
+                <option value="40">40歳</option>
+                <option value="50">50歳</option>
+            </select>
+        </div>
+
+        <button type="submit">保険料を比較する</button>
+    </form>
+
+</div>
+
+</body> </html>

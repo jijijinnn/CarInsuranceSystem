@@ -1,0 +1,55 @@
+<!DOCTYPE html> <html lang="ja"> <head> <meta charset="UTF-8"> <title>比較結果</title> <style> body { font-family: sans-serif; background-color: #eaf4fc; display: flex; justify-content: center; min-height: 100vh; margin: 0; padding-top: 50px; } .container { background-color: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); width: 90%; max-width: 800px; position: relative; } .btn-back { display: inline-block; margin-bottom: 20px; color: #555; text-decoration: none; font-weight: bold; font-size: 14px; border: 1px solid #ccc; padding: 8px 15px; border-radius: 5px; background-color: #fff; } .btn-back:hover { background-color: #f0f0f0; } h1 { text-align: center; color: #333; margin-top: 0; } .condition-summary { background-color: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; color: #555; font-weight: bold; } .quote-item { border: 1px solid #ddd; border-radius: 10px; padding: 25px; margin-bottom: 20px; background-color: #fff; display: flex; flex-direction: row; align-items: center; justify-content: space-between; } .quote-info { flex: 1; text-align: left; padding-right: 20px; } .company-name { font-size: 0.9em; color: #666; margin-bottom: 5px; } .product-name { font-size: 1.4em; font-weight: bold; color: #333; margin-bottom: 10px; } .coverage-detail { font-size: 0.9em; color: #555; background-color: #f0f8ff; padding: 10px; border-radius: 5px; margin-top: 10px; line-height: 1.4; } .price-section { text-align: right; min-width: 150px; } .price-label { font-size: 0.9em; color: #777; display: block; } .price { color: #b01c15; font-size: 1.8em; font-weight: bold; display: block; margin: 5px 0;} .btn-detail { background-color: #28a745; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1em; } .btn-detail:hover { background-color: #218838; } </style> </head> <body> <div class="container"> <a href="search.html" class="btn-back">< 戻る</a> <h1>比較結果一覧</h1> <div id="summary" class="condition-summary">検索条件を読み込んでいます...</div> <div id="results"></div> </div> <script> function getUrlParams() { const params = new URLSearchParams(window.location.search); return { carType: params.get('carType'), ageGroup: params.get('ageGroup'), paymentType: 'Monthly', upgradeSelected: false }; }
+
+function fetchQuotes() {
+    const params = getUrlParams();
+    document.getElementById('summary').innerText = `車種: ${params.carType} | 年齢: ${params.ageGroup}歳`;
+
+    fetch('/api/v1/quotes/compare', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            ageGroup: parseInt(params.ageGroup),
+            carType: params.carType,
+            paymentType: params.paymentType,
+            upgradeSelected: params.upgradeSelected
+        })
+    })
+        .then(res => res.json())
+        .then(data => {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+            if (data.length === 0) {
+                resultsDiv.innerHTML = '<p style="text-align:center;">条件に一致する保険商品が見つかりません。</p>';
+                return;
+            }
+            data.forEach(quote => {
+                const price = quote.monthlyPremium.toLocaleString('ja-JP');
+                const coverage = quote.mainCoverage ? quote.mainCoverage : "基本補償が含まれます。";
+
+                //다음 페이지로 넘길 데이터들을 URL 파라미터로
+                const detailUrl = `detail.html?productId=${quote.productId}&basePrice=${quote.monthlyPremium}&companyName=${encodeURIComponent(quote.companyName)}&productName=${encodeURIComponent(quote.productName)}`;
+
+                resultsDiv.innerHTML += `
+                <div class="quote-item">
+                    <div class="quote-info">
+                        <div class="company-name">${quote.companyName}</div>
+                        <div class="product-name">${quote.productName}</div>
+                        <div class="coverage-detail"><strong>【主な補償】</strong><br>${coverage}</div>
+                    </div>
+                    <div class="price-section">
+                        <span class="price-label">月額保険料</span>
+                        <span class="price">${price}円</span>
+                        <button class="btn-detail" onclick="location.href='${detailUrl}'">詳細・契約</button>
+                    </div>
+                </div>
+            `;
+            });
+        })
+        .catch(err => {
+            console.error(err);
+            document.getElementById('results').innerHTML = '<p style="color:red; text-align:center;">サーバー通信エラーが発生しました。</p>';
+        });
+}
+window.onload = fetchQuotes;
+
+</script> </body> </html>

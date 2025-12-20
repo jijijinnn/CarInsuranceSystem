@@ -9,88 +9,46 @@ import jakarta.persistence.Table;
 @Table(name = "TB_PRODUCT_COVERAGE")
 public class ProductCoverage {
 
-    // 1. PRODUCT_ID (VARCHAR2(50) PRIMARY KEY) - 외래키 역할도 겸함
     @Id
-    @Column(name = "PRODUCT_ID", length = 50)
+    @Column(name = "PRODUCT_ID")
     private String productId;
 
-    // 2. PERSONAL_LIABILITY (VARCHAR2(100))
-    @Column(name = "PERSONAL_LIABILITY", length = 100)
-    private String personalLiability;
+    @Column(name = "PERSONAL_LIABILITY")
+    private String personalLiability;      // 대인배상
 
-    // 3. DAILY_HOSPITAL_BENEFIT (VARCHAR2(100))
-    @Column(name = "DAILY_HOSPITAL_BENEFIT", length = 100)
-    private String dailyHospitalBenefit;
+    @Column(name = "DAILY_HOSPITAL_BENEFIT")
+    private String dailyHospitalBenefit;   // 입원일당
 
-    // 4. DAILY_OUTPATIENT_BENEFIT (VARCHAR2(100))
-    @Column(name = "DAILY_OUTPATIENT_BENEFIT", length = 100)
-    private String dailyOutpatientBenefit;
+    @Column(name = "DAILY_OUTPATIENT_BENEFIT")
+    private String dailyOutpatientBenefit; // 통원일당
 
-    // 5. DEATH_DISABILITY (VARCHAR2(100))
-    @Column(name = "DEATH_DISABILITY", length = 100)
-    private String deathDisability;
+    @Column(name = "DEATH_DISABILITY")
+    private String deathDisability;        // 사망/후유장해
 
-    // 6. SURGERY_BENEFIT (VARCHAR2(100))
-    @Column(name = "SURGERY_BENEFIT", length = 100)
-    private String surgeryBenefit;
+    @Column(name = "SURGERY_BENEFIT")
+    private String surgeryBenefit;         // 수술비
 
-    // 7. LUMP_SUM_HOSPITAL (VARCHAR2(100))
-    @Column(name = "LUMP_SUM_HOSPITAL", length = 100)
-    private String lumpSumHospital;
+    @Column(name = "LUMP_SUM_HOSPITAL")
+    private String lumpSumHospital;        // 입원일시금
 
-    public String getProductId() {
-        return productId;
-    }
+    public String getProductId() { return productId; }
+    public void setProductId(String productId) { this.productId = productId; }
 
-    public void setProductId(String productId) {
-        this.productId = productId;
-    }
+    public String getPersonalLiability() { return personalLiability; }
+    public void setPersonalLiability(String personalLiability) { this.personalLiability = personalLiability; }
 
-    public String getPersonalLiability() {
-        return personalLiability;
-    }
+    public String getDailyHospitalBenefit() { return dailyHospitalBenefit; }
+    public void setDailyHospitalBenefit(String dailyHospitalBenefit) { this.dailyHospitalBenefit = dailyHospitalBenefit; }
 
-    public void setPersonalLiability(String personalLiability) {
-        this.personalLiability = personalLiability;
-    }
+    public String getDailyOutpatientBenefit() { return dailyOutpatientBenefit; }
+    public void setDailyOutpatientBenefit(String dailyOutpatientBenefit) { this.dailyOutpatientBenefit = dailyOutpatientBenefit; }
 
-    public String getDailyHospitalBenefit() {
-        return dailyHospitalBenefit;
-    }
+    public String getDeathDisability() { return deathDisability; }
+    public void setDeathDisability(String deathDisability) { this.deathDisability = deathDisability; }
 
-    public void setDailyHospitalBenefit(String dailyHospitalBenefit) {
-        this.dailyHospitalBenefit = dailyHospitalBenefit;
-    }
+    public String getSurgeryBenefit() { return surgeryBenefit; }
+    public void setSurgeryBenefit(String surgeryBenefit) { this.surgeryBenefit = surgeryBenefit; }
 
-    public String getDailyOutpatientBenefit() {
-        return dailyOutpatientBenefit;
-    }
-
-    public void setDailyOutpatientBenefit(String dailyOutpatientBenefit) {
-        this.dailyOutpatientBenefit = dailyOutpatientBenefit;
-    }
-
-    public String getDeathDisability() {
-        return deathDisability;
-    }
-
-    public void setDeathDisability(String deathDisability) {
-        this.deathDisability = deathDisability;
-    }
-
-    public String getSurgeryBenefit() {
-        return surgeryBenefit;
-    }
-
-    public void setSurgeryBenefit(String surgeryBenefit) {
-        this.surgeryBenefit = surgeryBenefit;
-    }
-
-    public String getLumpSumHospital() {
-        return lumpSumHospital;
-    }
-
-    public void setLumpSumHospital(String lumpSumHospital) {
-        this.lumpSumHospital = lumpSumHospital;
-    }
+    public String getLumpSumHospital() { return lumpSumHospital; }
+    public void setLumpSumHospital(String lumpSumHospital) { this.lumpSumHospital = lumpSumHospital; }
 }

@@ -4,10 +4,10 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.persistence.Lob; // CLOB 사용을 위한 어노테이션
+import jakarta.persistence.Lob;
 
 @Entity
-@Table(name = "TB_INSURANCE_PROD") // 실제 DB 테이블 이름과 매핑
+@Table(name = "TB_INSURANCE_PROD")
 public class InsuranceProduct {
 
     // 1. PRODUCT_ID (VARCHAR2(50) PRIMARY KEY)
