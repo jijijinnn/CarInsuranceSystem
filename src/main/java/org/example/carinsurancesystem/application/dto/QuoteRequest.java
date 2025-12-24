@@ -3,7 +3,7 @@ package org.example.carinsurancesystem.application.dto;
 public class QuoteRequest {
     private Integer ageGroup;
     private String carType;
-    private String paymentType;     // "Monthly" or "Yearly"
+    private String paymentType;
     private boolean upgradeSelected; // true or false
 
     // Getter & Setter

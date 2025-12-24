@@ -23,10 +23,14 @@ public class QuoteController {
     public List<QuoteResponse> compare(@RequestBody QuoteRequest request) {
         return quoteService.compareQuotes(request);
     }
-
     //보장 내역 조회
     @GetMapping("/detail/{productId}")
     public ProductCoverage getDetail(@PathVariable String productId) {
         return quoteService.getCoverageDetail(productId);
+    }
+    //검토 리시트
+    @GetMapping("/review_list.html")
+    public String viewReviewList() {
+        return "review_list";
     }
 }

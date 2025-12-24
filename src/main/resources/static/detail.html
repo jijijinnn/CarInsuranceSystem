@@ -2,142 +2,244 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>詳細・契約確認</title>
+    <title>見積 / 申込</title>
     <style>
         body { font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; padding: 50px; margin: 0; }
-        .container { background-color: white; width: 100%; max-width: 800px; padding: 40px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; }
-        .btn-back { display: inline-block; margin-bottom: 20px; color: #555; text-decoration: none; border: 1px solid #ccc; padding: 5px 10px; border-radius: 5px; font-size: 0.9em; }
-        h1 { text-align: center; color: #333; margin-bottom: 30px; }
+        .container { background-color: white; width: 100%; max-width: 900px; padding: 40px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
 
-        .header-info { border-bottom: 2px solid #eee; padding-bottom: 20px; margin-bottom: 30px; }
-        .company { color: #666; font-size: 0.9em; margin-bottom: 5px; }
-        .product { font-size: 2em; font-weight: bold; color: #333; }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .btn-back { color: #555; text-decoration: none; border: 1px solid #ccc; padding: 5px 15px; border-radius: 5px; font-size: 0.9em; background: #fff; }
+        h1 { margin: 0; font-size: 1.5em; color: #333; }
 
-        /* 보장 내역 테이블 */
+        .user-info-box { background-color: #eaf4fc; padding: 20px; border-radius: 8px; border: 1px solid #d1e3f3; margin-bottom: 30px; display: flex; align-items: center; justify-content: space-between; }
+        .user-info-item { font-size: 1.1em; color: #333; }
+        .user-info-label { color: #333; font-size: 0.8em; margin-right: 5px; }
+
+        .product-header { border-bottom: 2px solid #eee; padding-bottom: 20px; margin-bottom: 30px; }
+        .company-name { font-size: 1.3em; color: #666; margin-bottom: 5px; }
+        .product-name { font-size: 1.5em; font-weight: bold; color: #333; }
+
         .coverage-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
-        .coverage-table th, .coverage-table td { padding: 15px; border-bottom: 1px solid #eee; text-align: left; }
-        .coverage-table th { background-color: #f9f9f9; color: #555; width: 35%; font-weight: normal; }
-        .coverage-val { font-weight: bold; color: #333; font-size: 1.1em; }
-        .highlight { color: #d9534f; font-weight: bold; margin-left: 5px; } /* 2배 강조 스타일 */
+        .coverage-table th, .coverage-table td { padding: 15px; border-bottom: 1px solid #eee; vertical-align: middle; }
+        .coverage-table th { background-color: #f9f9f9; width: 20%; text-align: left; color: #555; font-weight: normal; }
+        .coverage-content { width: 40%; font-weight: bold; color: #333; font-size: 1.1em; }
+        .coverage-option { width: 40%; background-color: #fafafa; }
 
-        /* 옵션 선택 박스 */
-        .option-box { background-color: #eaf4fc; padding: 25px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #d1e3f3; }
-        .option-title { font-weight: bold; font-size: 1.1em; margin-bottom: 15px; display: block; color: #333; }
-        .radio-label { margin-right: 30px; cursor: pointer; font-size: 1.1em; display: inline-flex; align-items: center; }
+        .radio-group { display: flex; flex-direction: column; gap: 8px; }
+        .radio-label { display: flex; align-items: center; cursor: pointer; font-size: 0.95em; color: #555; }
         .radio-label input { margin-right: 8px; transform: scale(1.2); }
+        .radio-label.selected { color: #555; font-weight: bold; }
+        .add-price { color: #b01c15; font-size: 0.9em; margin-left: 4px; }
 
-        /* 가격 및 버튼 */
-        .footer-area { text-align: right; background-color: #fff; padding-top: 20px; border-top: 2px solid #eee; }
-        .price-label { font-size: 1.2em; color: #555; margin-right: 10px; }
-        .final-price { font-size: 2.5em; font-weight: bold; color: #b01c15; }
+        .payment-cycle-box { background-color: #eaf4fc; padding: 20px; border-radius: 8px; border: 1px solid #d1e3f3; margin-bottom: 30px; display: flex; align-items: center; justify-content: space-between; }
+        .cycle-title { font-weight: bold; font-size: 1.1em; color: #333; }
+        .cycle-options { display: flex; gap: 20px; }
+        .cycle-label { font-size: 1.1em; cursor: pointer; display: flex; align-items: center; }
+
+        .footer-area { text-align: right; border-top: 2px solid #eee; padding-top: 20px; }
+        .price-label { font-size: 1.2em; color: #555; margin-right: 15px; }
+        .final-price { font-size: 2.8em; font-weight: bold; color: #b01c15; }
         .unit { font-size: 1.2em; font-weight: bold; margin-left: 5px; }
-        .btn-contract { background-color: #b01c15; color: white; border: none; padding: 15px 50px; font-size: 1.2em; border-radius: 5px; cursor: pointer; margin-top: 15px; font-weight: bold; transition: background 0.3s; }
+
+        .won-price-area { font-size: 1.1em; color: #666; margin-top: 5px; font-weight: normal; }
+        .won-val { font-weight: bold; color: #333; }
+
+        .btn-contract { background-color: #b01c15; color: white; border: none; padding: 18px 60px; font-size: 1.2em; border-radius: 5px; cursor: pointer; margin-top: 20px; font-weight: bold; transition: background 0.3s; width: 100%; }
         .btn-contract:hover { background-color: #8a1610; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <a href="javascript:history.back()" class="btn-back">&lt; 戻る</a>
+    <div class="header-nav">
+        <a href="javascript:history.back()" class="btn-back">&lt; 戻る</a>
+        <h1>契約詳細・オプション選択</h1>
+    </div>
 
-    <div class="header-info">
-        <div class="company" id="companyName">会社名</div>
-        <div class="product" id="productName">商品名</div>
+    <div class="user-info-box">
+        <div class="user-info-item">
+            <span class="user-info-label">車種</span>
+            <span id="displayCarType">Loading...</span>
+        </div>
+        <div class="user-info-item">
+            <span class="user-info-label">年齢</span>
+            <span id="displayAge">Loading...</span>
+        </div>
+        <div class="user-info-item">
+            <span class="user-info-label">基本保険料</span>
+            <span id="displayBasePrice">0</span>円
+        </div>
+    </div>
+
+    <div class="product-header">
+        <div class="company-name" id="companyName">-</div>
+        <div class="product-name" id="productName">-</div>
     </div>
 
     <table class="coverage-table">
-        <tr><th>対人・対物賠償</th><td id="td-liability">-</td></tr>
-        <tr><th>入院日額</th><td id="td-hospital">-</td></tr>
-        <tr><th>通院日額</th><td id="td-outpatient">-</td></tr>
-        <tr><th>死亡・後遺障害</th><td id="td-death">-</td></tr>
-        <tr><th>手術給付金</th><td id="td-surgery">-</td></tr>
+        <thead>
+        <tr><th>補償項目</th><th>基本内容</th><th>オプション選択 (追加補償)</th></tr>
+        </thead>
+        <tbody id="coverageBody">
+        <tr><td colspan="3" style="text-align:center;">データを読み込んでいます...</td></tr>
+        </tbody>
     </table>
 
-    <div class="option-box">
-        <span class="option-title">✨ 補償プランのアップグレード</span>
-        <label class="radio-label">
-            <input type="radio" name="plan" value="basic" checked onchange="updatePlan('basic')">
-            標準プラン (追加なし)
-        </label>
-        <label class="radio-label">
-            <input type="radio" name="plan" value="plus" onchange="updatePlan('plus')">
-            <strong>充実プラン (+3,000円)</strong>
-        </label>
+    <div class="payment-cycle-box">
+        <span class="cycle-title">お支払い方法の選択</span>
+        <div class="cycle-options">
+            <label class="cycle-label">
+                <input type="radio" name="paymentCycle" value="1" checked onchange="calculateTotal()">
+                月払 (基本)
+            </label>
+            <label class="cycle-label">
+                <input type="radio" name="paymentCycle" value="12" onchange="calculateTotal()">
+                年払 (x12ヶ月)
+            </label>
+        </div>
     </div>
 
     <div class="footer-area">
-        <span class="price-label">お支払い予定金額 (月額):</span><br>
-        <span class="final-price" id="displayPrice">0</span><span class="unit">円</span><br>
-        <button class="btn-contract" onclick="alert('お申し込みありがとうございます！\n契約手続きへ進みます。')">契約を申し込む</button>
+        <span class="price-label">お支払い合計金額:</span>
+        <span class="final-price" id="totalPrice">0</span><span class="unit">円</span>
+
+        <div class="won-price-area" id="wonArea" style="display:none;">
+            (約 <span id="totalWon" class="won-val">0</span> ウォン)
+        </div>
+
+        <br>
+        <button class="btn-contract" onclick="applyContract()">契約を申し込む</button>
     </div>
 </div>
 
 <script>
-    // 1. URL 파라미터 가져오기
+    // URL 파라미터 파싱
     const params = new URLSearchParams(window.location.search);
     const productId = params.get('productId');
     const basePrice = parseInt(params.get('basePrice')) || 0;
-    const companyName = params.get('companyName');
-    const productName = params.get('productName');
+    const companyName = params.get('companyName') || '-';
+    const productName = params.get('productName') || '-';
+    const carType = params.get('carType') || "指定なし";
+    const ageGroup = params.get('ageGroup') || "指定なし";
 
-    // 화면 초기화
+    // 화면 바인딩
     document.getElementById('companyName').innerText = companyName;
     document.getElementById('productName').innerText = productName;
-    document.getElementById('displayPrice').innerText = basePrice.toLocaleString();
+    document.getElementById('displayBasePrice').innerText = basePrice.toLocaleString();
+    document.getElementById('displayCarType').innerText = carType;
+    document.getElementById('displayAge').innerText = ageGroup + (ageGroup.includes('代') || ageGroup === '指定なし' ? '' : '歳');
 
-    // DB 원본 데이터 저장용 변수
-    let dbData = {};
+    const optionCosts = {
+        personalLiability: 200, dailyHospitalBenefit: 500, dailyOutpatientBenefit: 300,
+        surgeryBenefit: 400, deathDisability: 100
+    };
 
-    // 2. DB에서 상세 정보 가져오기 (Fetch API)
-    fetch(`/api/v1/quotes/detail/${productId}`)
-        .then(res => res.json())
+    // 현재 환율 저장 변수 (기본값 0)
+    let exchangeRate = 0;
+
+    // 환율 API
+    fetch('https://api.frankfurter.app/latest?from=JPY&to=KRW')
+        .then(response => response.json())
         .then(data => {
-            if (!data) {
-                alert("詳細情報の読み込みに失敗しました。");
-                return;
-            }
-            dbData = data; // 원본 데이터 저장
-            renderTable(false); // 기본 테이블 그리기
+            exchangeRate = data.rates.KRW; // 예: 9.xx
+            console.log("Current JPY to KRW Rate:", exchangeRate);
+
+            document.getElementById('wonArea').style.display = 'block';
+            calculateTotal();
         })
-        .catch(err => console.error(err));
+        .catch(err => {
+            console.error("환율 API 호출 실패:", err);
+        });
 
-    //테이블 그리기 함수 (isDoubled: 2배 모드 여부)
-    function renderTable(isDoubled) {
-        // 2배 모드일 때 붙일 강조 텍스트
-        const suffix = isDoubled ? " <span class='highlight'>(x2倍適用)</span>" : "";
-
-        // 값이 null일 경우 '-' 표시
-        const setCell = (id, value) => {
-            const el = document.getElementById(id);
-            if (!value) el.innerText = "-";
-            else el.innerHTML = value + suffix; // 텍스트 뒤에 (2배) 붙임
-        };
-
-        setCell('td-liability', dbData.personalLiability);
-        setCell('td-hospital', dbData.dailyHospitalBenefit);
-        setCell('td-outpatient', dbData.dailyOutpatientBenefit);
-        setCell('td-death', dbData.deathDisability);
-        setCell('td-surgery', dbData.surgeryBenefit);
+    // 디비 데이터 로드
+    if (productId) {
+        fetch(`/api/v1/quotes/detail/${productId}`)
+            .then(res => res.json())
+            .then(data => {
+                if(!data) throw new Error("No data");
+                renderCoverageRows(data);
+                calculateTotal();
+            })
+            .catch(err => {
+                console.error(err);
+                document.getElementById('coverageBody').innerHTML = '<tr><td colspan="3" style="text-align:center;">詳細情報の読み込みに失敗しました。</td></tr>';
+            });
+    } else {
+        document.getElementById('coverageBody').innerHTML = '<tr><td colspan="3" style="text-align:center;">商品情報が見つかりません。</td></tr>';
     }
 
-    //라디오 버튼 클릭 시 실행되는 함수
-    function updatePlan(type) {
-        const displayPriceEl = document.getElementById('displayPrice');
+    function renderCoverageRows(data) {
+        const tbody = document.getElementById('coverageBody');
+        tbody.innerHTML = '';
 
-        if (type === 'plus') {
-            // 가격 3000엔 추가
-            const newPrice = basePrice + 3000;
-            displayPriceEl.innerText = newPrice.toLocaleString();
-            // 보장 내역 텍스트 변경
-            renderTable(true);
-        } else {
-            // 기본 가격으로 복구
-            displayPriceEl.innerText = basePrice.toLocaleString();
-            // 보장 내역 원상 복구
-            renderTable(false);
+        const items = [
+            { key: 'personalLiability', label: '対人・対物賠償' },
+            { key: 'dailyHospitalBenefit', label: '入院日額' },
+            { key: 'dailyOutpatientBenefit', label: '通院日額' },
+            { key: 'surgeryBenefit', label: '手術給付金' },
+            { key: 'deathDisability', label: '死亡・後遺障害' }
+        ];
+
+        items.forEach(item => {
+            const dbValue = data[item.key] || '-';
+            const cost = optionCosts[item.key] || 0;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <th>${item.label}</th>
+                <td class="coverage-content">${dbValue}</td>
+                <td class="coverage-option">
+                    <div class="radio-group">
+                        <label class="radio-label selected">
+                            <input type="radio" name="opt_${item.key}" value="0" checked onchange="calculateTotal()">
+                            標準 (追加なし)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="opt_${item.key}" value="${cost}" onchange="calculateTotal()">
+                            アップグレード <span class="add-price">(+${cost}円)</span>
+                        </label>
+                    </div>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    // 환율 적용
+    function calculateTotal() {
+        let total = basePrice;
+
+        // 옵션 합산
+        document.querySelectorAll('input[name^="opt_"]:checked').forEach(opt => {
+            total += parseInt(opt.value);
+            const parent = opt.parentElement;
+            parent.parentElement.querySelectorAll('.radio-label').forEach(l => l.classList.remove('selected'));
+            parent.classList.add('selected');
+        });
+
+        // 결제 주기 합산
+        const cycle = parseInt(document.querySelector('input[name="paymentCycle"]:checked').value);
+        const finalPrice = total * cycle;
+
+        // 엔화 표시
+        document.getElementById('totalPrice').innerText = finalPrice.toLocaleString();
+
+        // 원화 계산 및 표시
+        if (exchangeRate > 0) {
+            const wonPrice = Math.floor(finalPrice * exchangeRate); // 소수점 버림
+            document.getElementById('totalWon').innerText = wonPrice.toLocaleString();
         }
     }
-</script>
 
+    function applyContract() {
+        const price = document.getElementById('totalPrice').innerText;
+        const cycle = document.querySelector('input[name="paymentCycle"]:checked').value === "1" ? "月払" : "年払";
+        if(confirm(`以下の内容で申し込みますか？\n\nお支払い: ${cycle}\n合計金額: ${price}円`)) {
+            alert('お申し込みありがとうございます！\n契約手続きが完了しました。');
+            window.location.href = 'search.html';
+        }
+    }
+
+    calculateTotal();
+</script>
 </body>
 </html>

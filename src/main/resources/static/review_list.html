@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>検討リスト</title>
+    <style>
+        body { font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; overflow: hidden; }
+        .container { max-width: 1400px; margin: 0 auto; height: 100vh; display: flex; flex-direction: column; }
+        .top-header { flex-shrink: 0; margin-bottom: 10px; }
+        .header-nav { display: flex; justify-content: flex-start; align-items: center; margin-bottom: 10px; }
+        .btn-back { text-decoration: none; color: #555; font-size: 0.9em; border: 1px solid #ccc; padding: 6px 15px; border-radius: 4px; background: white; cursor: pointer;}
+        h1 { text-align: center; font-size: 22px; color: #333; margin: 0 0 5px 0; }
+        .list-count { text-align: center; color: #666; font-size: 0.9em; }
+
+        .comparison-wrapper {
+            flex-grow: 1; overflow: auto; background: white; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative;
+            display: grid;
+            grid-template-rows: 100px 90px 120px 45px repeat(5, minmax(80px, auto)) 45px repeat(5, minmax(80px, auto));
+            grid-auto-flow: row;
+        }
+
+        .cell { padding: 12px; border-bottom: 1px solid #eee; border-right: 1px solid #eee; background: white; display: flex; flex-direction: column; justify-content: center; font-size: 0.9em; color: #333; box-sizing: border-box; text-align: left; }
+        .row-company { position: sticky; top: 0; z-index: 20; background-color: #fff; border-bottom: 1px solid #ddd; height: 100px; text-align: center; align-items: center; }
+        .row-price   { position: sticky; top: 100px; z-index: 20; background-color: #fff8f8; border-bottom: 1px solid #ddd; height: 90px; text-align: center; align-items: center; }
+        .row-action  { position: sticky; top: 190px; z-index: 20; background-color: #fff; border-bottom: 3px solid #bf0000; height: 120px; text-align: center; align-items: center; justify-content: center; }
+        .row-section-header { grid-column: 1 / -1; background-color: #eaf4fc; color: #008DDE; font-weight: bold; text-align: center; align-items: center; justify-content: center; border-bottom: 1px solid #cce5ff; font-size: 1.0em; letter-spacing: 1px; }
+
+        .cell-label { display: block; font-size: 0.75em; color: #888; margin-bottom: 5px; font-weight: bold; }
+        .cell-value { font-size: 1.0em; color: #333; font-weight: 500; line-height: 1.4; }
+        .company-badge { background: #eee; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; margin-bottom: 5px; display:inline-block;}
+        .product-name { font-weight: bold; font-size: 1.05em; line-height: 1.3; }
+        .price-val { color: #bf0000; font-weight: bold; font-size: 1.6em; }
+        .price-unit { font-size: 0.8em; color: #333; }
+        .btn-detail { background-color: #bf0000; color: white; width: 100%; padding: 10px 0; border-radius: 4px; text-decoration: none; font-weight: bold; display: block; font-size: 0.9em; margin-bottom: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .btn-detail:hover { background-color: #a00000; }
+        .btn-delete { background-color: #6c757d; color: white; border: none; width: 100%; padding: 8px 0; border-radius: 4px; cursor: pointer; font-size: 0.85em; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+        .btn-delete:hover { background-color: #5a6268; }
+
+        .row-detail { min-height: 80px; }
+        .comparison-wrapper::-webkit-scrollbar { width: 8px; height: 8px; }
+        .comparison-wrapper::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-header">
+        <div class="header-nav">
+            <a href="javascript:history.back()" class="btn-back">&lt; 戻る</a>
+        </div>
+        <h1>検討リスト</h1>
+        <div id="list-info" class="list-count">保存されたリストを読み込んでいます...</div>
+    </div>
+    <div id="comparison-container" class="comparison-wrapper"></div>
+</div>
+
+<script>
+    let reviewData = [];
+
+    function loadReviewList() {
+        const savedList = localStorage.getItem('reviewList');
+        reviewData = savedList ? JSON.parse(savedList) : [];
+
+        const container = document.getElementById('comparison-container');
+        const infoDiv = document.getElementById('list-info');
+
+        if (reviewData.length === 0) {
+            container.innerHTML = '';
+            infoDiv.innerText = '検討リストに追加された商品はありません。';
+            renderEmptyMessage(container);
+            return;
+        }
+
+        infoDiv.innerText = `${reviewData.length}件 `;
+        container.innerHTML = '';
+        container.style.gridTemplateColumns = `repeat(${reviewData.length}, 240px)`;
+
+        // 결과 페이지에서 랜더링
+        renderRow(container, reviewData, 'row-company', item => `<span class="company-badge">${item.companyName}</span><div class="product-name">${item.productName}</div>`);
+
+        renderRow(container, reviewData, 'row-price', item => {
+            // 값이 없으면 0 처리
+            const price = item.monthlyPremium ? parseInt(item.monthlyPremium).toLocaleString('ja-JP') : '0';
+            return `<div class="price-val">${price}<span class="price-unit">円</span></div>`;
+        });
+
+        renderRow(container, reviewData, 'row-action', (item, i) => {
+            const detailUrl = `detail.html?productId=${item.productId}&basePrice=${item.monthlyPremium}&companyName=${encodeURIComponent(item.companyName)}&productName=${encodeURIComponent(item.productName)}`;
+            return `
+                <a href="${detailUrl}" class="btn-detail">見積 / 申込 ➡</a>
+                <button class="btn-delete" onclick="deleteFromList(${i})">× リストから削除</button>
+            `;
+        });
+
+        renderSectionHeader(container, '主な補償内容');
+        renderLabelRow(container, reviewData, '対人・対物賠償', item => item.personalLiability);
+        renderLabelRow(container, reviewData, '入院日額', item => item.dailyHospitalBenefit);
+        renderLabelRow(container, reviewData, '通院日額', item => item.dailyOutpatientBenefit);
+        renderLabelRow(container, reviewData, '手術給付金', item => item.surgeryBenefit);
+        renderLabelRow(container, reviewData, '死亡・後遺障害', item => item.deathDisability);
+
+        renderSectionHeader(container, 'その他・特約');
+        renderLabelRow(container, reviewData, '弁護士費用特約', item => item.lawyerCost);
+        renderLabelRow(container, reviewData, '加入条件', item => item.joinCondition);
+        renderLabelRow(container, reviewData, '申込タイプ', item => item.applyType);
+        renderLabelRow(container, reviewData, '支払方法', item => item.payment);
+        renderLabelRow(container, reviewData, '解約費用', item => item.cancelFee);
+    }
+
+    function renderRow(container, data, className, fn) { data.forEach((item, i) => { const d=document.createElement('div'); d.className=`cell ${className}`; d.innerHTML=fn(item, i); container.appendChild(d); }); }
+    function renderLabelRow(container, data, lbl, fn) { data.forEach(item => { const d=document.createElement('div'); d.className='cell row-detail'; d.innerHTML=`<span class="cell-label">${lbl}</span><span class="cell-value">${fn(item)||'-'}</span>`; container.appendChild(d); }); }
+    function renderSectionHeader(container, title) { const d=document.createElement('div'); d.className='cell row-section-header'; d.innerText=title; container.appendChild(d); }
+    function renderEmptyMessage(c) { c.style.gridTemplateColumns="1fr"; c.innerHTML='<div style="grid-column:1/-1;padding:50px;text-align:center;">検討リストは空です。<br><a href="javascript:history.back()" style="color:#008DDE;font-weight:bold;">検索画面へ戻る</a></div>'; }
+
+    // 검토 리스트 삭제
+    function deleteFromList(index) {
+        if(confirm('この商品をリストから削除しますか？')) {
+            reviewData.splice(index, 1);
+            localStorage.setItem('reviewList', JSON.stringify(reviewData));
+            loadReviewList();
+        }
+    }
+
+    window.onload = loadReviewList;
+</script>
+</body>
+</html>

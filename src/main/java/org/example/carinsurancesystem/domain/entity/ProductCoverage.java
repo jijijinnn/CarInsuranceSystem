@@ -31,6 +31,20 @@ public class ProductCoverage {
     @Column(name = "LUMP_SUM_HOSPITAL")
     private String lumpSumHospital;        // 입원일시금
 
+    @Column(name = "LAWYER_COST")
+    private String lawyerCost; // 변호사 비용
+
+    @Column(name = "JOIN_CONDITION")
+    private String joinCondition; // 가입 조건
+
+    @Column(name = "APPLY_TYPE")
+    private String applyType; // 신청 타입
+
+    @Column(name = "PAYMENT")
+    private String payment; // 지불방법
+
+    @Column(name = "CANCEL_FEE")
+    private String cancelFee; //취소 비용
     public String getProductId() { return productId; }
     public void setProductId(String productId) { this.productId = productId; }
 
@@ -51,4 +65,19 @@ public class ProductCoverage {
 
     public String getLumpSumHospital() { return lumpSumHospital; }
     public void setLumpSumHospital(String lumpSumHospital) { this.lumpSumHospital = lumpSumHospital; }
+
+    public String getLawyerCost() { return lawyerCost; }
+    public void setLawyerCost(String lawyerCost) { this.lawyerCost = lawyerCost; }
+
+    public String getJoinCondition() { return joinCondition; }
+    public void setJoinCondition(String joinCondition) { this.joinCondition = joinCondition; }
+
+    public String getApplyType() { return applyType; }
+    public void setApplyType(String applyType) { this.applyType = applyType; }
+
+    public String getPayment() { return payment; }
+    public void setPayment(String payment) { this.payment = payment; }
+
+    public String getCancelFee() { return cancelFee; }
+    public void setCancelFee(String cancelFee) { this.cancelFee = cancelFee; }
 }
